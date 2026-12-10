@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sky Nine — Cloud Catcher</title>
+    <meta
+      name="description"
+      content="Sky Nine: a 60-second booth mini-game. Catch falling stars, dodge storm bolts, chase the combo. Built for the Cloud9 x JetBrains hackathon (Category 3: Event Mini Game)."
+    />
+    <script type="module" crossorigin src="./assets/index-DdsNrARB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CuCJDX40.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="stage">
+        <canvas id="game" width="800" height="600" aria-label="Sky Nine game area"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+          <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+          <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time">60</span></div>
+          <div class="hud-item"><span class="hud-label">Lives</span><span id="hud-lives">●●●</span></div>
+          <div class="hud-item"><span class="hud-label">Combo</span><span id="hud-combo">×1</span></div>
+        </div>
+
+        <!-- Start / attract screen -->
+        <section id="screen-start" class="screen">
+          <h1>SKY NINE</h1>
+          <p class="tagline">Catch the stars. Dodge the storm.</p>
+          <div class="howto">
+            <p><b>Move</b> — mouse, touch, or ← → keys</p>
+            <p><span class="chip star">★</span> Star <b>+10</b> &nbsp; <span class="chip cloud">☁</span> Cloud <b>+5</b> &nbsp; <span class="chip gold">★</span> Golden star <b>+25</b></p>
+            <p><span class="chip bolt">⚡</span> Storm bolt — lose a life, combo resets</p>
+            <p>3 lives. 60 seconds. Catches in a row build your combo up to ×5.</p>
+          </div>
+          <button id="btn-start" class="big-btn" type="button">▶&nbsp; Play (60s)</button>
+          <p id="best-line" class="best">Best score: 0</p>
+          <ol id="leaderboard" class="leaderboard" aria-label="Local leaderboard"></ol>
+          <p class="foot">A Cloud9 booth mini-game · no login, no download, works offline</p>
+        </section>
+
+        <!-- Game-over screen -->
+        <section id="screen-over" class="screen hidden">
+          <h1>TIME UP!</h1>
+          <p class="final-score">Score <span id="final-score">0</span></p>
+          <p id="final-tier" class="tier"></p>
+          <p id="final-stats" class="stats"></p>
+          <div id="save-row">
+            <label for="initials">Your initials</label>
+            <input id="initials" maxlength="3" placeholder="AAA" autocomplete="off" />
+            <button id="btn-save" class="btn" type="button">Save score</button>
+          </div>
+          <p id="saved-note" class="saved hidden">Saved to the booth leaderboard ✓</p>
+          <button id="btn-again" class="big-btn" type="button">↻&nbsp; Play again</button>
+          <p class="foot">Returning to the start screen in <span id="idle-count">30</span>s…</p>
+        </section>
+      </div>
+      <p class="credit">Sky Nine — original game, original art. Not affiliated with Cloud9, JetBrains, or Riot Games.</p>
+    </main>
+  </body>
+</html>
